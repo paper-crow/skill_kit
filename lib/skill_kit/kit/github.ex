@@ -132,8 +132,6 @@ defmodule SkillKit.Kit.GitHub do
   alias SkillKit.Kit.Local
   alias SkillKit.Skill
 
-  require Logger
-
   @default_cache_dir Path.join(System.tmp_dir!(), "skill_kit/github")
 
   # -------------------------------------------------------------------
@@ -151,10 +149,8 @@ defmodule SkillKit.Kit.GitHub do
   def get_kit(config, "github"), do: {:ok, builtin_kit(config)}
 
   def get_kit(config, name) do
-    case list_kits(config) do
-      {:ok, kits} -> find_kit(kits, name)
-      error -> error
-    end
+    {:ok, kits} = list_kits(config)
+    find_kit(kits, name)
   end
 
   # -------------------------------------------------------------------

@@ -42,9 +42,9 @@ defmodule SkillKit.AgentRef do
 
     case name do
       ^root -> :root
-      <<^root::binary-size(size), "/skill:", _::binary>> -> :skill
-      <<^root::binary-size(size), "/delivery:", _::binary>> -> :delivery
-      <<^root::binary-size(size), "/", _::binary>> -> :subloop
+      <<^root::binary-size(^size), "/skill:", _::binary>> -> :skill
+      <<^root::binary-size(^size), "/delivery:", _::binary>> -> :delivery
+      <<^root::binary-size(^size), "/", _::binary>> -> :subloop
       _ -> :other
     end
   end
