@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- CI now runs on Erlang/OTP **29.1.3** and Elixir **1.20.5** (was OTP 27 / Elixir 1.17). Elixir 1.20 is required for OTP 29; the library `elixir: "~> 1.17"` requirement is unchanged.
+- Credo bumped to **1.7.19** for Elixir 1.20 tokenizer compatibility.
+
+### Fixed
+
+- Elixir 1.20 bitstring pin warnings in `SkillKit.AgentRef.origin/2` (`binary-size(^size)`).
+- Unreachable `get_kit/2` error clause and unused `Logger` require in `SkillKit.Kit.GitHub`.
+- Dead `{:handshake, _}` clause in `SkillKit.Webhook.Verifier.Hmac` telemetry outcome mapping (HMAC never returns handshake).
+
 ## [0.5.1] - 2026-10-28
 
 ### Security

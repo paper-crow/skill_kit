@@ -118,5 +118,4 @@ defmodule SkillKit.Webhook.Verifier.Hmac do
 
   defp verification_outcome(:ok), do: :ok
   defp verification_outcome({:error, reason}), do: reason
-  defp verification_outcome({:handshake, _conn}), do: :handshake
 end
